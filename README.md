@@ -2,6 +2,9 @@
 
 A minimal Java CLI and HTTP server built from scratch to isolate and verify how `picocli`, `java.util.Properties`, `Javalin`, `JUnit 5`, and the Maven Shade plugin work together.
 
+
+This project helped me understand how to use the third-party CLI library Picocli alongside Javalin. Through building it, I learned that starting a configurable server happens in two distinct stages: parsing command-line arguments into an in-memory configuration first, and then starting the server. I also implemented fallback defaults using Java Properties so the application runs cleanly when no arguments are passed instead of crashing.
+
 ## What This Sandbox Demonstrates
 
 - **CLI Parsing (`picocli` + `Runnable`):** Uses `@CommandLine.Option` on private setter methods (`-f`/`--file` and `-p`/`--port`) to intercept terminal arguments and execute `run()` automatically via `CommandLine.execute(args)`.
